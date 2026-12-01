@@ -382,14 +382,14 @@ Hydrological analysis in R<br />
 <blockquote>
 <p>Next, print out attribute names for the shapefile as follows:</p>
 </blockquote>
-<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="mersey_bonus.html#cb97-1" tabindex="-1"></a><span class="fu">colnames</span>(watersheds)</span></code></pre></div>
+<div class="sourceCode" id="cb112"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb112-1"><a href="mersey_bonus.html#cb112-1" tabindex="-1"></a><span class="fu">colnames</span>(watersheds)</span></code></pre></div>
 <pre><code>## [1] &quot;FID&quot;      &quot;VALUE&quot;    &quot;geometry&quot;</code></pre>
 <p>For our analysis, the attribute of interest is <code>VALUE</code>, which contains the unique Environment Agency ID for each watershed. <strong>Importantly</strong>, this is also found in <code>mersey_EA_chemisty.csv</code> file. This will enable us to join the two datasets, populating the attribute table of the <code>watersheds</code> variable with the water quality measurements stored in the csv.</p>
 <blockquote>
 <p>To simplify this, use the following code to replace the column name <code>VALUE</code> with a new name <code>Seed_Point_ID</code>. The latter is used in the <code>mersey_EA_chemisty.csv</code>.</p>
 </blockquote>
-<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="mersey_bonus.html#cb99-1" tabindex="-1"></a><span class="co"># Replaces column name &#39;VALUE&#39; with &#39;SEED_Point_ID&#39;</span></span>
-<span id="cb99-2"><a href="mersey_bonus.html#cb99-2" tabindex="-1"></a><span class="fu">names</span>(watersheds)[<span class="fu">names</span>(watersheds) <span class="sc">==</span> <span class="st">&#39;VALUE&#39;</span>] <span class="ot">&lt;-</span> <span class="st">&#39;Seed_Point_ID&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="mersey_bonus.html#cb114-1" tabindex="-1"></a><span class="co"># Replaces column name &#39;VALUE&#39; with &#39;SEED_Point_ID&#39;</span></span>
+<span id="cb114-2"><a href="mersey_bonus.html#cb114-2" tabindex="-1"></a><span class="fu">names</span>(watersheds)[<span class="fu">names</span>(watersheds) <span class="sc">==</span> <span class="st">&#39;VALUE&#39;</span>] <span class="ot">&lt;-</span> <span class="st">&#39;Seed_Point_ID&#39;</span></span></code></pre></div>
 <blockquote>
 <p>You can re-use the <code>colnames</code> function to check it worked correctly:</p>
 </blockquote>
@@ -397,13 +397,13 @@ Hydrological analysis in R<br />
 <blockquote>
 <p>We can now load the Environment Agency data using <code>read.csv()</code>, as shown in <a href="Intro_to_R.html#Intro_to_R">Chapter 3</a>:</p>
 </blockquote>
-<div class="sourceCode" id="cb100"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb100-1"><a href="mersey_bonus.html#cb100-1" tabindex="-1"></a><span class="co"># Loads csv using read.csv</span></span>
-<span id="cb100-2"><a href="mersey_bonus.html#cb100-2" tabindex="-1"></a>ea_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;practical_2&quot;</span>, <span class="st">&quot;mersey_EA_chemistry.csv&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="mersey_bonus.html#cb115-1" tabindex="-1"></a><span class="co"># Loads csv using read.csv</span></span>
+<span id="cb115-2"><a href="mersey_bonus.html#cb115-2" tabindex="-1"></a>ea_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;practical_2&quot;</span>, <span class="st">&quot;mersey_EA_chemistry.csv&quot;</span>))</span></code></pre></div>
 <blockquote>
 <p>and <strong>merge</strong> using the <code>merge</code> function:</p>
 </blockquote>
-<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="mersey_bonus.html#cb101-1" tabindex="-1"></a><span class="co"># Merge based upon matching Seed_Point_IDs</span></span>
-<span id="cb101-2"><a href="mersey_bonus.html#cb101-2" tabindex="-1"></a>watersheds_ea <span class="ot">&lt;-</span> <span class="fu">merge</span>(watersheds, ea_data, <span class="at">by =</span> <span class="st">&quot;Seed_Point_ID&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="mersey_bonus.html#cb116-1" tabindex="-1"></a><span class="co"># Merge based upon matching Seed_Point_IDs</span></span>
+<span id="cb116-2"><a href="mersey_bonus.html#cb116-2" tabindex="-1"></a>watersheds_ea <span class="ot">&lt;-</span> <span class="fu">merge</span>(watersheds, ea_data, <span class="at">by =</span> <span class="st">&quot;Seed_Point_ID&quot;</span>)</span></code></pre></div>
 <blockquote>
 <p>Use the <code>head()</code> function to inspect the first few rows of our new data frame.</p>
 </blockquote>
@@ -412,26 +412,19 @@ Hydrological analysis in R<br />
 ## Dimension:     XY
 ## Bounding box:  xmin: 343660.8 ymin: 382963.7 xmax: 353552.6 ymax: 394555.6
 ## Projected CRS: OSGB36 / British National Grid
-##   Seed_Point_ID FID   EA_ID    Group   Ph   SSC     Ca    Mg  NH4  NO3  NO2  TON  PO4    Zn
-## 1             1  54 1940214 Training 7.79 21.37  60.82 11.12 0.24 2.64 0.08 2.73 0.34 50.00
-## 2             2  42 1941025  Testing 7.79 33.52  75.45 17.52 4.46 3.24 0.11 3.35 0.99 20.51
-## 3             3  40 1941017 Training 8.55 11.69  58.54 20.50 0.25 0.83 0.02 0.84 0.07 35.23
-## 4             4  47 1941007 Training 7.71 34.06  96.83 46.33 0.24 3.65 0.07 3.73 0.21 74.26
-## 5             5  45 1941002 Training 8.08 70.81 141.98 85.85 0.40 4.47 0.05 4.52 0.14 20.16
-## 6             6  44 1941003 Training 8.12 34.00 174.49 86.27 0.21 2.69 0.06 2.75 0.15 18.27
-##                         geometry
-## 1 MULTIPOLYGON (((345159.5 38...
-## 2 MULTIPOLYGON (((348107.1 39...
-## 3 MULTIPOLYGON (((346108.7 39...
-## 4 MULTIPOLYGON (((350505.1 39...
-## 5 MULTIPOLYGON (((351854 3906...
-## 6 MULTIPOLYGON (((352903.1 39...</code></pre>
+##   Seed_Point_ID FID   EA_ID    Group   Ph   SSC     Ca    Mg  NH4  NO3  NO2  TON  PO4    Zn                       geometry
+## 1             1  54 1940214 Training 7.79 21.37  60.82 11.12 0.24 2.64 0.08 2.73 0.34 50.00 MULTIPOLYGON (((345159.5 38...
+## 2             2  42 1941025  Testing 7.79 33.52  75.45 17.52 4.46 3.24 0.11 3.35 0.99 20.51 MULTIPOLYGON (((348107.1 39...
+## 3             3  40 1941017 Training 8.55 11.69  58.54 20.50 0.25 0.83 0.02 0.84 0.07 35.23 MULTIPOLYGON (((346108.7 39...
+## 4             4  47 1941007 Training 7.71 34.06  96.83 46.33 0.24 3.65 0.07 3.73 0.21 74.26 MULTIPOLYGON (((350505.1 39...
+## 5             5  45 1941002 Training 8.08 70.81 141.98 85.85 0.40 4.47 0.05 4.52 0.14 20.16 MULTIPOLYGON (((351854 3906...
+## 6             6  44 1941003 Training 8.12 34.00 174.49 86.27 0.21 2.69 0.06 2.75 0.15 18.27 MULTIPOLYGON (((352903.1 39...</code></pre>
 <blockquote>
 <p>Save your script before continuing.</p>
 </blockquote>
 <p>Before we move on to extract our continuous derivatives (average elevation, rainfall, slope and aspect), it is worth noting that R variables can be removed from the environment as follows:</p>
-<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="mersey_bonus.html#cb103-1" tabindex="-1"></a><span class="co"># Removes object(s) from memory</span></span>
-<span id="cb103-2"><a href="mersey_bonus.html#cb103-2" tabindex="-1"></a><span class="fu">rm</span>(mersey_dem)</span></code></pre></div>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="mersey_bonus.html#cb118-1" tabindex="-1"></a><span class="co"># Removes object(s) from memory</span></span>
+<span id="cb118-2"><a href="mersey_bonus.html#cb118-2" tabindex="-1"></a><span class="fu">rm</span>(mersey_dem)</span></code></pre></div>
 <p>This can be useful if R is running slowly.</p>
 <p>To extract continuous derivatives, we are going to use the <code>extract</code> function from the <strong>raster</strong> package, which is described <a href="https://www.rdocumentation.org/packages/raster/versions/3.5-2/topics/extract">here</a>. We’ll be using this function for each continuous dataset. It is also used for extracting categorical derivatives, as demonstrated <a href="Hints.html#Hints">here</a>, so it’s important that you understand what it’s doing.</p>
 <p>Broadly, the function extracts values from a raster object at the locations of spatial vector data, where the value of interest is user-defined. For example, this could be the mean (e.g. the average elevation of a DEM within a vector polygon), the count (e.g. the number of cells within a vector polygon), or a minimum or maximum (e.g. the maximum elevation within a vector polygon), as shown in the figure below:</p>
@@ -447,8 +440,8 @@ Hydrological analysis in R<br />
 <blockquote>
 <p>Now we can use the <code>extract</code> function as follows. This takes in both raster (<code>mersey_dem</code>) and vector input data (<code>watersheds_ea</code>), where the value of interest is determined by the <code>fun</code> parameter (i.e. a function). Here we are using an existing base R function (e.g. mean) but we can use user-defined functions as well. For example, <code>fun=function(x, ...) length(x)</code> would <strong>count</strong> the length (or number) of raster cells for each watershed, and <code>min</code> or <code>max</code> would return the minimum and maximum elevations, respectively. In our case, we just want to calculate the mean (average) elevation, so we can use the approach below:</p>
 </blockquote>
-<div class="sourceCode" id="cb104"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb104-1"><a href="mersey_bonus.html#cb104-1" tabindex="-1"></a><span class="co"># Extracts raster values for each watershed, calculates mean (fun=mean), stores in attribute table ($average_elevation), with NA values removed (na.rm=TRUE)</span></span>
-<span id="cb104-2"><a href="mersey_bonus.html#cb104-2" tabindex="-1"></a>watersheds_ea<span class="sc">$</span>average_elevation <span class="ot">&lt;-</span> <span class="fu">extract</span>(mersey_dem, watersheds_ea, <span class="at">fun=</span>mean, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="mersey_bonus.html#cb119-1" tabindex="-1"></a><span class="co"># Extracts raster values for each watershed, calculates mean (fun=mean), stores in attribute table ($average_elevation), with NA values removed (na.rm=TRUE)</span></span>
+<span id="cb119-2"><a href="mersey_bonus.html#cb119-2" tabindex="-1"></a>watersheds_ea<span class="sc">$</span>average_elevation <span class="ot">&lt;-</span> <span class="fu">extract</span>(mersey_dem, watersheds_ea, <span class="at">fun=</span>mean, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span></code></pre></div>
 <blockquote>
 <p>When you’re happy you understand the process, load the other continuous rasters into R with sensible variable names (e.g. <code>mersey_rainfall</code>, <code>mersey_slope</code>, <code>mersey_aspect</code>) and use the <code>extract</code> function to calculate the relevant attributes e.g. <code>$average_rainfall</code>, <code>$average_slope</code>, <code>$average_aspect</code>.</p>
 </blockquote>
@@ -493,48 +486,41 @@ Hydrological analysis in R<br />
 <blockquote>
 <p>Run the following code, which removes the geometry stored in the data frame (not required for subsequent analysis) and saves our dataframe as a comma-separated file.</p>
 </blockquote>
-<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="mersey_bonus.html#cb105-1" tabindex="-1"></a><span class="co"># Drops geometry attribute from watersheds_ea</span></span>
-<span id="cb105-2"><a href="mersey_bonus.html#cb105-2" tabindex="-1"></a>watersheds_ea <span class="ot">&lt;-</span> <span class="fu">st_drop_geometry</span>(watersheds_ea)</span>
-<span id="cb105-3"><a href="mersey_bonus.html#cb105-3" tabindex="-1"></a></span>
-<span id="cb105-4"><a href="mersey_bonus.html#cb105-4" tabindex="-1"></a><span class="co"># Writes data frame to comma-separated file</span></span>
-<span id="cb105-5"><a href="mersey_bonus.html#cb105-5" tabindex="-1"></a><span class="fu">write.csv</span>(<span class="at">x =</span> watersheds_ea, <span class="fu">here</span>(<span class="st">&quot;output&quot;</span>, <span class="st">&quot;practical_2&quot;</span>, <span class="st">&quot;mersey_watersheds_ea.csv&quot;</span>), <span class="at">row.names=</span><span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="mersey_bonus.html#cb120-1" tabindex="-1"></a><span class="co"># Drops geometry attribute from watersheds_ea</span></span>
+<span id="cb120-2"><a href="mersey_bonus.html#cb120-2" tabindex="-1"></a>watersheds_ea <span class="ot">&lt;-</span> <span class="fu">st_drop_geometry</span>(watersheds_ea)</span>
+<span id="cb120-3"><a href="mersey_bonus.html#cb120-3" tabindex="-1"></a></span>
+<span id="cb120-4"><a href="mersey_bonus.html#cb120-4" tabindex="-1"></a><span class="co"># Writes data frame to comma-separated file</span></span>
+<span id="cb120-5"><a href="mersey_bonus.html#cb120-5" tabindex="-1"></a><span class="fu">write.csv</span>(<span class="at">x =</span> watersheds_ea, <span class="fu">here</span>(<span class="st">&quot;output&quot;</span>, <span class="st">&quot;practical_2&quot;</span>, <span class="st">&quot;mersey_watersheds_ea.csv&quot;</span>), <span class="at">row.names=</span><span class="cn">FALSE</span>)</span></code></pre></div>
 <p>To check your calculations:</p>
 <blockquote>
 <p>Run <code>head(watersheds_ea)</code>, which should resemble the following:</p>
 </blockquote>
-<pre><code>##   Seed_Point_ID FID   EA_ID    Group   Ph   SSC     Ca    Mg  NH4  NO3  NO2  TON  PO4    Zn average_elevation
-## 1             1  54 1940214 Training 7.79 21.37  60.82 11.12 0.24 2.64 0.08 2.73 0.34 50.00          21.51344
-## 2             2  42 1941025  Testing 7.79 33.52  75.45 17.52 4.46 3.24 0.11 3.35 0.99 20.51          39.95542
-## 3             3  40 1941017 Training 8.55 11.69  58.54 20.50 0.25 0.83 0.02 0.84 0.07 35.23          66.75006
-## 4             4  47 1941007 Training 7.71 34.06  96.83 46.33 0.24 3.65 0.07 3.73 0.21 74.26          44.82042
-## 5             5  45 1941002 Training 8.08 70.81 141.98 85.85 0.40 4.47 0.05 4.52 0.14 20.16          43.72755
-## 6             6  44 1941003 Training 8.12 34.00 174.49 86.27 0.21 2.69 0.06 2.75 0.15 18.27          49.89805
-##   average_rainfall average_slope average_aspect Arable_percent Heath_percent Grassland_percent Urban_percent
-## 1         539.8778     0.4947966       94.18135      23.881537             0          21.42407      49.46440
-## 2         581.1832     1.2605843      205.45723      44.563367             0          23.93578      20.94381
-## 3         591.3545     1.9887265      195.48206       2.862986             0          33.46967      35.71915
-## 4         549.0123     0.5363760      140.63359      36.419753             0          10.08230      51.23457
-## 5         557.1751     1.6656744      120.61153      62.289562             0          18.51852      19.19192
-## 6         562.9039     1.1076461      118.44821      27.402135             0          10.85409      43.77224
-##   Wetland_percent Permeable_percent Impermeable_percent Gleyed_percent Peats_percent Sands_and_Muds_percent
-## 1               0           0.00000                   0       64.90233     35.097669               89.09893
-## 2               0           6.59207                   0       84.23741      9.170518              100.00000
-## 3               0          19.90457                   0       80.09543      0.000000              100.00000
-## 4               0           0.00000                   0      100.00000      0.000000              100.00000
-## 5               0           0.00000                   0      100.00000      0.000000              100.00000
-## 6               0           0.00000                   0      100.00000      0.000000              100.00000
-##   Limestone_percent Coal_percent
-## 1                 0            0
-## 2                 0            0
-## 3                 0            0
-## 4                 0            0
-## 5                 0            0
-## 6                 0            0</code></pre>
+<pre><code>##   Seed_Point_ID FID   EA_ID    Group   Ph   SSC     Ca    Mg  NH4  NO3  NO2  TON  PO4    Zn average_elevation average_rainfall average_slope
+## 1             1  54 1940214 Training 7.79 21.37  60.82 11.12 0.24 2.64 0.08 2.73 0.34 50.00          21.51344         539.8778     0.4947966
+## 2             2  42 1941025  Testing 7.79 33.52  75.45 17.52 4.46 3.24 0.11 3.35 0.99 20.51          39.95542         581.1832     1.2605843
+## 3             3  40 1941017 Training 8.55 11.69  58.54 20.50 0.25 0.83 0.02 0.84 0.07 35.23          66.75006         591.3545     1.9887265
+## 4             4  47 1941007 Training 7.71 34.06  96.83 46.33 0.24 3.65 0.07 3.73 0.21 74.26          44.82042         549.0123     0.5363760
+## 5             5  45 1941002 Training 8.08 70.81 141.98 85.85 0.40 4.47 0.05 4.52 0.14 20.16          43.72755         557.1751     1.6656744
+## 6             6  44 1941003 Training 8.12 34.00 174.49 86.27 0.21 2.69 0.06 2.75 0.15 18.27          49.89805         562.9039     1.1076461
+##   average_aspect Arable_percent Heath_percent Grassland_percent Urban_percent Wetland_percent Permeable_percent Impermeable_percent Gleyed_percent
+## 1       94.18135      23.881537             0          21.42407      49.46440               0           0.00000                   0       64.90233
+## 2      205.45723      44.563367             0          23.93578      20.94381               0           6.59207                   0       84.23741
+## 3      195.48206       2.862986             0          33.46967      35.71915               0          19.90457                   0       80.09543
+## 4      140.63359      36.419753             0          10.08230      51.23457               0           0.00000                   0      100.00000
+## 5      120.61153      62.289562             0          18.51852      19.19192               0           0.00000                   0      100.00000
+## 6      118.44821      27.402135             0          10.85409      43.77224               0           0.00000                   0      100.00000
+##   Peats_percent Sands_and_Muds_percent Limestone_percent Coal_percent
+## 1     35.097669               89.09893                 0            0
+## 2      9.170518              100.00000                 0            0
+## 3      0.000000              100.00000                 0            0
+## 4      0.000000              100.00000                 0            0
+## 5      0.000000              100.00000                 0            0
+## 6      0.000000              100.00000                 0            0</code></pre>
 <blockquote>
 <p>If you wish, it might be good idea to clean / simplify our R environment before commencing the statistical analysis. To do so, best practice is to restart R (<code>Ctrl + Shift + F10</code> on Windows) <em>or</em> you can use the following code <code>rm(list = ls())</code> to remove all objects from the workspace. While the latter isn’t a perfect solution (see <a href="https://rstats.wtf/source-and-blank-slates#sec-rm-list-ls">here</a>), it can be of value if used prudently.</p>
 </blockquote>
-<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="mersey_bonus.html#cb107-1" tabindex="-1"></a><span class="co"># Delete user-created objects from the global workspace</span></span>
-<span id="cb107-2"><a href="mersey_bonus.html#cb107-2" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span></code></pre></div>
+<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="mersey_bonus.html#cb122-1" tabindex="-1"></a><span class="co"># Delete user-created objects from the global workspace</span></span>
+<span id="cb122-2"><a href="mersey_bonus.html#cb122-2" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span></code></pre></div>
 
 </div>
 </div>
